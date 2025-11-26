@@ -5,7 +5,8 @@ import { useForm } from 'react-hook-form';
 import * as z from 'zod';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
-import { CalendarIcon, User, Users, Bot } from 'lucide-react';
+import { CalendarIcon, User, Users, Bot, Loader2 } from 'lucide-react';
+import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -32,6 +33,9 @@ import { Calendar } from '../ui/calendar';
 import { cn } from '@/lib/utils';
 import { RadioGroup, RadioGroupItem } from '../ui/radio-group';
 import { TemplateRecommender } from './template-recommender';
+import { useToast } from '@/hooks/use-toast';
+import { sendCampaign } from '@/app/actions/send-campaign';
+import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
   name: z.string().min(2, 'El nombre de la campaña debe tener al menos 2 caracteres.'),
@@ -45,6 +49,10 @@ const formSchema = z.object({
 });
 
 export function CampaignForm() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
+  const router = useRouter();
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -56,8 +64,29 @@ export function CampaignForm() {
 
   const audienceType = form.watch('audienceType');
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsSubmitting(true);
+    const result = await sendCampaign({
+      templateId: values.templateId,
+      audienceType: values.audienceType,
+      targetDepartments: values.targetDepartments,
+      targetIndividuals: values.targetIndividuals,
+    });
+    setIsSubmitting(false);
+
+    if (result.success) {
+      toast({
+        title: '¡Campaña Programada!',
+        description: result.message || 'Los correos han sido enviados correctamente.',
+      });
+      router.push('/campaigns');
+    } else {
+      toast({
+        title: 'Error al Enviar la Campaña',
+        description: result.error || 'Ocurrió un problema inesperado.',
+        variant: 'destructive',
+      });
+    }
   }
 
   return (
@@ -318,8 +347,11 @@ export function CampaignForm() {
         </Card>
 
         <div className="flex justify-end gap-2">
-            <Button variant="outline" type="button">Guardar como Borrador</Button>
-            <Button type="submit">Programar Campaña</Button>
+            <Button variant="outline" type="button" disabled={isSubmitting}>Guardar como Borrador</Button>
+            <Button type="submit" disabled={isSubmitting}>
+              {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isSubmitting ? 'Programando...' : 'Programar Campaña'}
+            </Button>
         </div>
       </form>
     </Form>
