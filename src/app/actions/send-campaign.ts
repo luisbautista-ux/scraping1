@@ -51,9 +51,12 @@ export async function sendCampaign(input: SendCampaignInput) {
     const trackingId = Buffer.from(email).toString('base64');
     const msg = {
       to: email,
-      from: process.env.SENDGRID_FROM_EMAIL!,
+      from: {
+        name: 'Soporte de TI',
+        email: process.env.SENDGRID_FROM_EMAIL!,
+      },
       subject: template.subject,
-      html: `<p>Hola,</p><p>Este es un correo de simulación de phishing.</p><p>El contenido del correo iría aquí.</p><a href="http://localhost:3000/phish-clicked?user=${trackingId}&campaign=camp_id">Haz clic aquí si te atreves</a>`,
+      html: `<p>Hola,</p><p>Este es un correo de simulación de phishing.</p><p>El contenido del correo iría aquí.</p><a href="http://localhost:9002/phishing/login?user=${trackingId}&campaign=camp_id">Haz clic aquí si te atreves</a>`,
     };
     return sgMail.send(msg);
   });
