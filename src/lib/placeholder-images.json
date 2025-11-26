@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "phish-finder-badge",
+      "description": "A shield icon with a fish hook, representing finding a phishing attempt.",
+      "imageUrl": "https://images.unsplash.com/photo-1607016284318-d1384bf5edd1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzaGllbGQlMjBhd2FyZHxlbnwwfHx8fDE3NjQxNzIxODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shield award"
+    },
+    {
+      "id": "cyber-sentinel-badge",
+      "description": "An icon of a shield with a star, representing a security guardian.",
+      "imageUrl": "https://images.unsplash.com/photo-1728494643414-4850f1a6faf3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzaGllbGQlMjBzdGFyfGVufDB8fHx8MTc2NDE3NzM4NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shield star"
+    },
+    {
+      "id": "eagle-eye-badge",
+      "description": "An icon of an eagle's eye, representing sharp observation skills.",
+      "imageUrl": "https://images.unsplash.com/photo-1628703275211-675419b0b995?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlYWdsZSUyMGV5ZXxlbnwwfHx8fDE3NjQxNzczODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "eagle eye"
+    }
+  ]
 }
