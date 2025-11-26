@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import * as z from 'zod';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
-import { CalendarIcon, User, Users, Bot, Loader2 } from 'lucide-react';
+import { CalendarIcon, Loader2, Mail } from 'lucide-react';
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -27,23 +27,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { emailTemplates, users } from '@/lib/data';
+import { emailTemplates } from '@/lib/data';
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
 import { Calendar } from '../ui/calendar';
 import { cn } from '@/lib/utils';
-import { RadioGroup, RadioGroupItem } from '../ui/radio-group';
 import { TemplateRecommender } from './template-recommender';
 import { useToast } from '@/hooks/use-toast';
 import { sendCampaign } from '@/app/actions/send-campaign';
 import { useRouter } from 'next/navigation';
+import { Textarea } from '../ui/textarea';
 
 const formSchema = z.object({
   name: z.string().min(2, 'El nombre de la campaña debe tener al menos 2 caracteres.'),
   description: z.string().optional(),
   templateId: z.string({ required_error: 'Por favor, seleccione una plantilla de correo.' }),
-  audienceType: z.enum(['department', 'individual']),
-  targetDepartments: z.array(z.string()).optional(),
-  targetIndividuals: z.array(z.string()).optional(),
+  targetEmails: z.string().min(1, 'Debe ingresar al menos un correo electrónico.'),
   startDate: z.date({ required_error: 'Se requiere una fecha de inicio.' }),
   endDate: z.date({ required_error: 'Se requiere una fecha de finalización.' }),
 });
@@ -58,19 +56,15 @@ export function CampaignForm() {
     defaultValues: {
       name: '',
       description: '',
-      audienceType: 'department',
+      targetEmails: '',
     },
   });
-
-  const audienceType = form.watch('audienceType');
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
     const result = await sendCampaign({
       templateId: values.templateId,
-      audienceType: values.audienceType,
-      targetDepartments: values.targetDepartments,
-      targetIndividuals: values.targetIndividuals,
+      targetEmails: values.targetEmails,
     });
     setIsSubmitting(false);
 
@@ -169,88 +163,29 @@ export function CampaignForm() {
             <CardTitle>Audiencia Objetivo</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <FormField
+             <FormField
                 control={form.control}
-                name="audienceType"
+                name="targetEmails"
                 render={({ field }) => (
-                  <FormItem className="space-y-3">
-                    <FormLabel>Seleccionar Audiencia Por</FormLabel>
-                    <FormControl>
-                      <RadioGroup
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                        className="flex space-x-4"
-                      >
-                        <FormItem className="flex items-center space-x-3 space-y-0">
-                          <FormControl>
-                            <RadioGroupItem value="department" />
-                          </FormControl>
-                          <FormLabel className="font-normal flex items-center gap-2">
-                            <Users className="w-4 h-4" /> Departamento
-                          </FormLabel>
-                        </FormItem>
-                        <FormItem className="flex items-center space-x-3 space-y-0">
-                          <FormControl>
-                            <RadioGroupItem value="individual" />
-                          </FormControl>
-                          <FormLabel className="font-normal flex items-center gap-2">
-                            <User className="w-4 h-4" /> Individual
-                          </FormLabel>
-                        </FormItem>
-                      </RadioGroup>
+                    <FormItem>
+                    <FormLabel className='flex items-center gap-2'>
+                        <Mail className="w-4 h-4" /> 
+                        Correos Electrónicos de Destino
+                    </FormLabel>
+                     <FormControl>
+                        <Textarea
+                            placeholder="Ingrese uno o más correos electrónicos, separados por comas o saltos de línea."
+                            className="min-h-[100px]"
+                            {...field}
+                        />
                     </FormControl>
+                    <FormDescription>
+                        Puede pegar múltiples correos aquí.
+                    </FormDescription>
                     <FormMessage />
-                  </FormItem>
+                    </FormItem>
                 )}
-              />
-              {audienceType === 'department' && (
-                 <FormField
-                    control={form.control}
-                    name="targetDepartments"
-                    render={({ field }) => (
-                        <FormItem>
-                        <FormLabel>Departamentos Objetivo</FormLabel>
-                        <Select onValueChange={(value) => field.onChange([value])} >
-                            <FormControl>
-                            <SelectTrigger>
-                                <SelectValue placeholder="Seleccione departamentos a los que dirigirse" />
-                            </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                                {[...new Set(users.map(u => u.department))].map(dept => (
-                                    <SelectItem key={dept} value={dept}>{dept}</SelectItem>
-                                ))}
-                            </SelectContent>
-                        </Select>
-                        <FormMessage />
-                        </FormItem>
-                    )}
-                 />
-              )}
-               {audienceType === 'individual' && (
-                 <FormField
-                    control={form.control}
-                    name="targetIndividuals"
-                    render={({ field }) => (
-                        <FormItem>
-                        <FormLabel>Individuos Objetivo</FormLabel>
-                        <Select onValueChange={(value) => field.onChange([value])}>
-                            <FormControl>
-                            <SelectTrigger>
-                                <SelectValue placeholder="Seleccione individuos a los que dirigirse" />
-                            </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                                {users.map(user => (
-                                    <SelectItem key={user.id} value={user.id}>{user.name} - {user.email}</SelectItem>
-                                ))}
-                            </SelectContent>
-                        </Select>
-                        <FormMessage />
-                        </FormItem>
-                    )}
-                 />
-              )}
+                />
           </CardContent>
         </Card>
 
