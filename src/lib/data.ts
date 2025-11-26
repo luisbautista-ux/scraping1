@@ -40,7 +40,7 @@ export const recentActivities = [
 export const badges: Badge[] = [
   { id: 'badge_1', name: 'Phish Finder', iconUrl: PlaceHolderImages.find(img => img.id === 'phish-finder-badge')?.imageUrl || '', description: 'Reported your first phishing email.' },
   { id: 'badge_2', name: 'Cyber Sentinel', iconUrl: PlaceHolderImages.find(img => img.id === 'cyber-sentinel-badge')?.imageUrl || '', description: 'Successfully identified 3 consecutive phishing attempts.' },
-  { id: 'badge_3', name 'Eagle Eye', iconUrl: PlaceHolderImages.find(img => img.id === 'eagle-eye-badge')?.imageUrl || '', description: 'Reported a "Hard" difficulty phishing attempt.' },
+  { id: 'badge_3', name: 'Eagle Eye', iconUrl: PlaceHolderImages.find(img => img.id === 'eagle-eye-badge')?.imageUrl || '', description: 'Reported a "Hard" difficulty phishing attempt.' },
 ];
 
 export const reportData = {
@@ -61,7 +61,7 @@ export const reportData = {
       },
       {
         signal: 'Suspicious Link URL',
-        details: 'Hovering over the link would have revealed a URL pointing to "http://reset-pw.xyz" instead of your company\'s official portal.",
+        details: 'Hovering over the link would have revealed a URL pointing to "http://reset-pw.xyz" instead of your company\'s official portal.',
         tip: 'Before clicking, always hover over links to preview the destination URL. If it looks unfamiliar, don\'t click.'
       }
     ],
