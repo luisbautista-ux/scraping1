@@ -6,18 +6,18 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } f
 
 const chartConfig = {
   clickRate: {
-    label: "Click Rate",
+    label: "Tasa de Clics",
     color: "hsl(var(--destructive))",
   },
   reportRate: {
-    label: "Report Rate",
+    label: "Tasa de Reportes",
     color: "hsl(var(--primary))",
   },
 } satisfies ChartConfig;
 
 export function CampaignsChart() {
   const chartData = campaigns
-    .filter(c => c.status !== 'Draft')
+    .filter(c => c.status !== 'Borrador')
     .map(c => ({
       name: c.name.split(' ')[0],
       clickRate: c.clickRate,
@@ -47,8 +47,8 @@ export function CampaignsChart() {
             content={<ChartTooltipContent indicator="dot" />}
         />
         <Legend iconSize={10} />
-        <Bar dataKey="clickRate" fill="var(--color-clickRate)" radius={[4, 4, 0, 0]} />
-        <Bar dataKey="reportRate" fill="var(--color-reportRate)" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="clickRate" fill="var(--color-clickRate)" radius={[4, 4, 0, 0]} name="Tasa de Clics" />
+        <Bar dataKey="reportRate" fill="var(--color-reportRate)" radius={[4, 4, 0, 0]} name="Tasa de Reportes" />
       </BarChart>
     </ChartContainer>
   );

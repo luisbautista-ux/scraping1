@@ -8,9 +8,9 @@ import { columns } from "@/components/campaigns/columns";
 export default function CampaignsPage() {
   return (
     <div className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
-      <PageHeader title="Campaigns" description="Manage and monitor your phishing simulation campaigns.">
+      <PageHeader title="Campañas" description="Administre y monitoree sus campañas de simulación de phishing.">
         <Link href="/campaigns/new">
-          <Button>Create Campaign</Button>
+          <Button>Crear Campaña</Button>
         </Link>
       </PageHeader>
       <CampaignsDataTable columns={columns} data={campaigns} />

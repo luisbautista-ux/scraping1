@@ -14,10 +14,10 @@ import {
 import type { NavItem } from '@/lib/types';
 
 const navItems: NavItem[] = [
-  { title: 'Dashboard', href: '/', icon: LayoutDashboard },
-  { title: 'Campaigns', href: '/campaigns', icon: Mail },
-  { title: 'Templates', href: '/templates', icon: FileText },
-  { title: 'My Reports', href: '/reports', icon: BarChart },
+  { title: 'Panel de Control', href: '/', icon: LayoutDashboard },
+  { title: 'Campañas', href: '/campaigns', icon: Mail },
+  { title: 'Plantillas', href: '/templates', icon: FileText },
+  { title: 'Mis Reportes', href: '/reports', icon: BarChart },
 ];
 
 export function AppSidebar() {

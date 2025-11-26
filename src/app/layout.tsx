@@ -6,7 +6,7 @@ import { MainLayout } from '@/components/layout/main-layout';
 
 export const metadata: Metadata = {
   title: 'PhishDefender Onboard',
-  description: 'Employee Onboarding Phishing Simulation System',
+  description: 'Sistema de Simulación de Phishing para Empleados',
 };
 
 export default function RootLayout({
@@ -15,7 +15,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="es" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

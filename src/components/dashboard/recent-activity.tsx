@@ -12,8 +12,8 @@ export function RecentActivity() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Recent Activity</CardTitle>
-        <CardDescription>A log of recent security-related events.</CardDescription>
+        <CardTitle>Actividad Reciente</CardTitle>
+        <CardDescription>Un registro de eventos de seguridad recientes.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
         {recentActivities.slice(0,4).map((activity, index) => (

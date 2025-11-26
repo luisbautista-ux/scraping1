@@ -2,69 +2,69 @@ import type { User, Campaign, EmailTemplate, CampaignResult, Badge } from './typ
 import { PlaceHolderImages } from './placeholder-images';
 
 export const users: User[] = [
-  { id: 'usr_1', name: 'Alice Johnson', email: 'alice@example.com', role: 'Employee', department: 'Marketing', onboardingDate: '2023-10-15', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026024d', score: 280 },
-  { id: 'usr_2', name: 'Bob Williams', email: 'bob@example.com', role: 'Employee', department: 'Sales', onboardingDate: '2023-11-01', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026704d', score: 350 },
-  { id: 'usr_3', name: 'Charlie Brown', email: 'charlie@example.com', role: 'Employee', department: 'IT', onboardingDate: '2023-09-20', avatar: 'https://i.pravatar.cc/150?u=a04258114e29026702d', score: 150 },
-  { id: 'usr_4', name: 'Diana Miller', email: 'diana@example.com', role: 'HR', department: 'HR', onboardingDate: '2023-05-10', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026706d', score: 450 },
-  { id: 'usr_5', name: 'Ethan Davis', email: 'ethan@example.com', role: 'Admin', department: 'IT', onboardingDate: '2023-01-01', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026707d', score: 500 },
+  { id: 'usr_1', name: 'Alice Johnson', email: 'alice@example.com', role: 'Empleado', department: 'Marketing', onboardingDate: '2023-10-15', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026024d', score: 280 },
+  { id: 'usr_2', name: 'Bob Williams', email: 'bob@example.com', role: 'Empleado', department: 'Ventas', onboardingDate: '2023-11-01', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026704d', score: 350 },
+  { id: 'usr_3', name: 'Charlie Brown', email: 'charlie@example.com', role: 'Empleado', department: 'TI', onboardingDate: '2023-09-20', avatar: 'https://i.pravatar.cc/150?u=a04258114e29026702d', score: 150 },
+  { id: 'usr_4', name: 'Diana Miller', email: 'diana@example.com', role: 'RRHH', department: 'RRHH', onboardingDate: '2023-05-10', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026706d', score: 450 },
+  { id: 'usr_5', name: 'Ethan Davis', email: 'ethan@example.com', role: 'Administrador', department: 'TI', onboardingDate: '2023-01-01', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026707d', score: 500 },
 ];
 
 export const campaigns: Campaign[] = [
-  { id: 'camp_1', name: 'Q4 Onboarding Security Test', status: 'Completed', templateId: 'tpl_1', targetAudience: ['Marketing', 'Sales'], startDate: '2023-12-01', endDate: '2023-12-07', clickRate: 15, reportRate: 65 },
-  { id: 'camp_2', name: 'IT Policy Update', status: 'Active', templateId: 'tpl_2', targetAudience: ['IT', 'Finance'], startDate: '2024-01-10', endDate: '2024-01-17', clickRate: 5, reportRate: 85 },
-  { id: 'camp_3', name: 'New Employee Benefits Info', status: 'Active', templateId: 'tpl_3', targetAudience: ['HR'], startDate: '2024-01-15', endDate: '2024-01-22', clickRate: 2, reportRate: 90 },
-  { id: 'camp_4', name: 'Urgent Document Signature', status: 'Draft', templateId: 'tpl_4', targetAudience: ['Sales'], startDate: '2024-02-01', endDate: '2024-02-08', clickRate: 0, reportRate: 0 },
+  { id: 'camp_1', name: 'Prueba de Seguridad Onboarding Q4', status: 'Completada', templateId: 'tpl_1', targetAudience: ['Marketing', 'Ventas'], startDate: '2023-12-01', endDate: '2023-12-07', clickRate: 15, reportRate: 65 },
+  { id: 'camp_2', name: 'Actualización de Política de TI', status: 'Activa', templateId: 'tpl_2', targetAudience: ['TI', 'Finanzas'], startDate: '2024-01-10', endDate: '2024-01-17', clickRate: 5, reportRate: 85 },
+  { id: 'camp_3', name: 'Info Nuevos Beneficios Empleados', status: 'Activa', templateId: 'tpl_3', targetAudience: ['RRHH'], startDate: '2024-01-15', endDate: '2024-01-22', clickRate: 2, reportRate: 90 },
+  { id: 'camp_4', name: 'Firma Urgente de Documento', status: 'Borrador', templateId: 'tpl_4', targetAudience: ['Ventas'], startDate: '2024-02-01', endDate: '2024-02-08', clickRate: 0, reportRate: 0 },
 ];
 
 export const emailTemplates: EmailTemplate[] = [
-  { id: 'tpl_1', name: 'Fake Password Reset', subject: 'Action Required: Reset Your Corporate Password', difficulty: 'Medium', description: 'A classic password reset request to test vigilance.' },
-  { id: 'tpl_2', name: 'IT Security Alert', subject: 'Security Alert: Unusual Login Attempt Detected', difficulty: 'Hard', description: 'A convincing security alert from a fake IT department.' },
-  { id: 'tpl_3', name: 'HR Benefits Communication', subject: 'Important: Changes to Your Employee Benefits', difficulty: 'Easy', description: 'A seemingly harmless email about company benefits.' },
-  { id: 'tpl_4', name: 'Fake Document Signature', subject: 'Request to Sign: Q1 Performance Review', difficulty: 'Medium', description: 'An email prompting users to click a link to sign a document.' },
-  { id: 'tpl_5', name: 'AI Generated Spear Phish', subject: 'Following up on our conversation', difficulty: 'Hard', description: 'Highly personalized email suggested by AI based on employee role.' }
+  { id: 'tpl_1', name: 'Falso Restablecimiento de Contraseña', subject: 'Acción Requerida: Restablezca su Contraseña Corporativa', difficulty: 'Medio', description: 'Una clásica solicitud de restablecimiento de contraseña para probar la vigilancia.' },
+  { id: 'tpl_2', name: 'Alerta de Seguridad de TI', subject: 'Alerta de Seguridad: Intento de Inicio de Sesión Inusual Detectado', difficulty: 'Difícil', description: 'Una convincente alerta de seguridad de un falso departamento de TI.' },
+  { id: 'tpl_3', name: 'Comunicado de Beneficios de RRHH', subject: 'Importante: Cambios en sus Beneficios de Empleado', difficulty: 'Fácil', description: 'Un correo aparentemente inofensivo sobre los beneficios de la empresa.' },
+  { id: 'tpl_4', name: 'Falsa Firma de Documento', subject: 'Solicitud de Firma: Revisión de Desempeño Q1', difficulty: 'Medio', description: 'Un correo que incita a los usuarios a hacer clic en un enlace para firmar un documento.' },
+  { id: 'tpl_5', name: 'Spear Phishing Generado por IA', subject: 'Continuando nuestra conversación', difficulty: 'Difícil', description: 'Correo altamente personalizado sugerido por IA basado en el rol del empleado.' }
 ];
 
 export const campaignResults: CampaignResult[] = [
-  { userId: 'usr_1', userName: 'Alice Johnson', userAvatar: users[0].avatar, department: 'Marketing', action: 'Clicked', timestamp: '2023-12-02T10:30:00Z' },
-  { userId: 'usr_2', userName: 'Bob Williams', userAvatar: users[1].avatar, department: 'Sales', action: 'Reported', timestamp: '2023-12-02T11:00:00Z' },
-  { userId: 'usr_3', userName: 'Charlie Brown', userAvatar: users[2].avatar, department: 'IT', action: 'Ignored' },
+  { userId: 'usr_1', userName: 'Alice Johnson', userAvatar: users[0].avatar, department: 'Marketing', action: 'Clic', timestamp: '2023-12-02T10:30:00Z' },
+  { userId: 'usr_2', userName: 'Bob Williams', userAvatar: users[1].avatar, department: 'Ventas', action: 'Reportado', timestamp: '2023-12-02T11:00:00Z' },
+  { userId: 'usr_3', userName: 'Charlie Brown', userAvatar: users[2].avatar, department: 'TI', action: 'Ignorado' },
 ];
 
 export const recentActivities = [
-    { user: users[1], action: 'reported a phishing attempt in campaign "Q4 Security Test".' },
-    { user: users[3], action: 'created a new campaign "Finance Dept. Audit".' },
-    { user: users[0], action: 'failed the "IT Policy Update" simulation.' },
-    { user: users[2], action: 'earned the "Cyber Sentinel" badge.' },
+    { user: users[1], action: 'reportó un intento de phishing en la campaña "Prueba de Seguridad Q4".' },
+    { user: users[3], action: 'creó una nueva campaña "Auditoría Depto. Finanzas".' },
+    { user: users[0], action: 'falló la simulación "Actualización de Política de TI".' },
+    { user: users[2], action: 'obtuvo la insignia "Centinela Cibernético".' },
 ];
 
 export const badges: Badge[] = [
-  { id: 'badge_1', name: 'Phish Finder', iconUrl: PlaceHolderImages.find(img => img.id === 'phish-finder-badge')?.imageUrl || '', description: 'Reported your first phishing email.' },
-  { id: 'badge_2', name: 'Cyber Sentinel', iconUrl: PlaceHolderImages.find(img => img.id === 'cyber-sentinel-badge')?.imageUrl || '', description: 'Successfully identified 3 consecutive phishing attempts.' },
-  { id: 'badge_3', name: 'Eagle Eye', iconUrl: PlaceHolderImages.find(img => img.id === 'eagle-eye-badge')?.imageUrl || '', description: 'Reported a "Hard" difficulty phishing attempt.' },
+  { id: 'badge_1', name: 'Cazador de Phishing', iconUrl: PlaceHolderImages.find(img => img.id === 'phish-finder-badge')?.imageUrl || '', description: 'Reportó su primer correo de phishing.' },
+  { id: 'badge_2', name: 'Centinela Cibernético', iconUrl: PlaceHolderImages.find(img => img.id === 'cyber-sentinel-badge')?.imageUrl || '', description: 'Identificó con éxito 3 intentos de phishing consecutivos.' },
+  { id: 'badge_3', name: 'Ojo de Águila', iconUrl: PlaceHolderImages.find(img => img.id === 'eagle-eye-badge')?.imageUrl || '', description: 'Reportó un intento de phishing de dificultad "Difícil".' },
 ];
 
 export const reportData = {
-  campaignName: 'Q4 Onboarding Security Test',
-  userAction: 'Clicked',
+  campaignName: 'Prueba de Seguridad Onboarding Q4',
+  userAction: 'Clic',
   analysis: {
-    whatHappened: "You clicked on a suspicious link in a simulated phishing email. The email was designed to look like a legitimate password reset request, but contained several red flags.",
+    whatHappened: "Hizo clic en un enlace sospechoso en un correo electrónico de phishing simulado. El correo estaba diseñado para parecer una solicitud legítima de restablecimiento de contraseña, pero contenía varias señales de alerta.",
     redFlags: [
       {
-        signal: 'Sender Address Mismatch',
-        details: 'The sender email was "security@company-login.com" instead of the official "it@company.com".',
-        tip: 'Always verify the sender\'s email address, especially for requests involving credentials.'
+        signal: 'Dirección del Remitente no Coincide',
+        details: 'El correo del remitente era "security@company-login.com" en lugar del oficial "it@company.com".',
+        tip: 'Verifique siempre la dirección de correo electrónico del remitente, especialmente para solicitudes que involucren credenciales.'
       },
       {
-        signal: 'Urgent and Threatening Language',
-        details: 'The subject line "Action Required: Reset Your Corporate Password" creates a false sense of urgency.',
-        tip: 'Be skeptical of emails that pressure you to act quickly. Attackers use this tactic to prevent careful inspection.'
+        signal: 'Lenguaje Urgente y Amenazante',
+        details: 'El asunto "Acción Requerida: Restablezca su Contraseña Corporativa" crea una falsa sensación de urgencia.',
+        tip: 'Sea escéptico con los correos que lo presionan a actuar rápidamente. Los atacantes usan esta táctica para evitar una inspección cuidadosa.'
       },
       {
-        signal: 'Suspicious Link URL',
-        details: 'Hovering over the link would have revealed a URL pointing to "http://reset-pw.xyz" instead of your company\'s official portal.',
-        tip: 'Before clicking, always hover over links to preview the destination URL. If it looks unfamiliar, don\'t click.'
+        signal: 'URL del Enlace Sospechosa',
+        details: 'Pasar el cursor sobre el enlace habría revelado una URL que apuntaba a "http://reset-pw.xyz" en lugar del portal oficial de su empresa.',
+        tip: 'Antes de hacer clic, siempre pase el cursor sobre los enlaces para previsualizar la URL de destino. Si parece desconocida, no haga clic.'
       }
     ],
-    nextSteps: "Review your company's security policy on identifying phishing. No further action is needed for this simulation. Stay vigilant!"
+    nextSteps: "Revise la política de seguridad de su empresa sobre cómo identificar el phishing. No se necesita ninguna otra acción para esta simulación. ¡Manténgase alerta!"
   }
 };

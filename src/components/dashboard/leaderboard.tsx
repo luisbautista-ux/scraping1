@@ -22,15 +22,15 @@ export function Leaderboard() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Leaderboard</CardTitle>
+        <CardTitle>Tabla de Líderes</CardTitle>
       </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Rank</TableHead>
-              <TableHead>Employee</TableHead>
-              <TableHead className="text-right">Score</TableHead>
+              <TableHead>Rango</TableHead>
+              <TableHead>Empleado</TableHead>
+              <TableHead className="text-right">Puntaje</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

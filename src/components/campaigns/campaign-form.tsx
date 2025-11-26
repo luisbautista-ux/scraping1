@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
 import { format } from 'date-fns';
+import { es } from 'date-fns/locale';
 import { CalendarIcon, User, Users, Bot } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -33,14 +34,14 @@ import { RadioGroup, RadioGroupItem } from '../ui/radio-group';
 import { TemplateRecommender } from './template-recommender';
 
 const formSchema = z.object({
-  name: z.string().min(2, 'Campaign name must be at least 2 characters.'),
+  name: z.string().min(2, 'El nombre de la campaña debe tener al menos 2 caracteres.'),
   description: z.string().optional(),
-  templateId: z.string({ required_error: 'Please select an email template.' }),
+  templateId: z.string({ required_error: 'Por favor, seleccione una plantilla de correo.' }),
   audienceType: z.enum(['department', 'individual']),
   targetDepartments: z.array(z.string()).optional(),
   targetIndividuals: z.array(z.string()).optional(),
-  startDate: z.date({ required_error: 'A start date is required.' }),
-  endDate: z.date({ required_error: 'An end date is required.' }),
+  startDate: z.date({ required_error: 'Se requiere una fecha de inicio.' }),
+  endDate: z.date({ required_error: 'Se requiere una fecha de finalización.' }),
 });
 
 export function CampaignForm() {
@@ -64,7 +65,7 @@ export function CampaignForm() {
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
         <Card>
           <CardHeader>
-            <CardTitle>Campaign Details</CardTitle>
+            <CardTitle>Detalles de la Campaña</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <FormField
@@ -72,9 +73,9 @@ export function CampaignForm() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Campaign Name</FormLabel>
+                  <FormLabel>Nombre de la Campaña</FormLabel>
                   <FormControl>
-                    <Input placeholder="e.g., Q1 Onboarding Security Test" {...field} />
+                    <Input placeholder="Ej: Prueba de Seguridad Onboarding Q1" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -85,9 +86,9 @@ export function CampaignForm() {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description (Optional)</FormLabel>
+                  <FormLabel>Descripción (Opcional)</FormLabel>
                   <FormControl>
-                    <Input placeholder="A short description of the campaign's goals" {...field} />
+                    <Input placeholder="Una breve descripción de los objetivos de la campaña" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -98,7 +99,7 @@ export function CampaignForm() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Email Template</CardTitle>
+            <CardTitle>Plantilla de Correo</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
              <FormField
@@ -106,12 +107,12 @@ export function CampaignForm() {
               name="templateId"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Select Template</FormLabel>
+                  <FormLabel>Seleccionar Plantilla</FormLabel>
                   <div className="flex items-center gap-2">
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Choose a phishing email template" />
+                          <SelectValue placeholder="Elija una plantilla de correo de phishing" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -125,7 +126,7 @@ export function CampaignForm() {
                     <TemplateRecommender onSelectTemplate={(id) => form.setValue('templateId', id)} />
                   </div>
                   <FormDescription>
-                    This is the email that will be sent to the targets.
+                    Este es el correo que se enviará a los objetivos.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -136,7 +137,7 @@ export function CampaignForm() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Target Audience</CardTitle>
+            <CardTitle>Audiencia Objetivo</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <FormField
@@ -144,7 +145,7 @@ export function CampaignForm() {
                 name="audienceType"
                 render={({ field }) => (
                   <FormItem className="space-y-3">
-                    <FormLabel>Select Audience By</FormLabel>
+                    <FormLabel>Seleccionar Audiencia Por</FormLabel>
                     <FormControl>
                       <RadioGroup
                         onValueChange={field.onChange}
@@ -156,7 +157,7 @@ export function CampaignForm() {
                             <RadioGroupItem value="department" />
                           </FormControl>
                           <FormLabel className="font-normal flex items-center gap-2">
-                            <Users className="w-4 h-4" /> Department
+                            <Users className="w-4 h-4" /> Departamento
                           </FormLabel>
                         </FormItem>
                         <FormItem className="flex items-center space-x-3 space-y-0">
@@ -179,11 +180,11 @@ export function CampaignForm() {
                     name="targetDepartments"
                     render={({ field }) => (
                         <FormItem>
-                        <FormLabel>Target Departments</FormLabel>
+                        <FormLabel>Departamentos Objetivo</FormLabel>
                         <Select onValueChange={(value) => field.onChange([value])} >
                             <FormControl>
                             <SelectTrigger>
-                                <SelectValue placeholder="Select departments to target" />
+                                <SelectValue placeholder="Seleccione departamentos a los que dirigirse" />
                             </SelectTrigger>
                             </FormControl>
                             <SelectContent>
@@ -203,11 +204,11 @@ export function CampaignForm() {
                     name="targetIndividuals"
                     render={({ field }) => (
                         <FormItem>
-                        <FormLabel>Target Individuals</FormLabel>
+                        <FormLabel>Individuos Objetivo</FormLabel>
                         <Select onValueChange={(value) => field.onChange([value])}>
                             <FormControl>
                             <SelectTrigger>
-                                <SelectValue placeholder="Select individuals to target" />
+                                <SelectValue placeholder="Seleccione individuos a los que dirigirse" />
                             </SelectTrigger>
                             </FormControl>
                             <SelectContent>
@@ -226,7 +227,7 @@ export function CampaignForm() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Campaign Schedule</CardTitle>
+            <CardTitle>Programación de la Campaña</CardTitle>
           </CardHeader>
           <CardContent className="grid md:grid-cols-2 gap-4">
              <FormField
@@ -234,7 +235,7 @@ export function CampaignForm() {
                 name="startDate"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Start Date</FormLabel>
+                    <FormLabel>Fecha de Inicio</FormLabel>
                     <Popover>
                       <PopoverTrigger asChild>
                         <FormControl>
@@ -246,9 +247,9 @@ export function CampaignForm() {
                             )}
                           >
                             {field.value ? (
-                              format(field.value, 'PPP')
+                              format(field.value, 'PPP', { locale: es })
                             ) : (
-                              <span>Pick a date</span>
+                              <span>Elige una fecha</span>
                             )}
                             <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                           </Button>
@@ -256,6 +257,7 @@ export function CampaignForm() {
                       </PopoverTrigger>
                       <PopoverContent className="w-auto p-0" align="start">
                         <Calendar
+                          locale={es}
                           mode="single"
                           selected={field.value}
                           onSelect={field.onChange}
@@ -275,7 +277,7 @@ export function CampaignForm() {
                 name="endDate"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>End Date</FormLabel>
+                    <FormLabel>Fecha de Finalización</FormLabel>
                     <Popover>
                       <PopoverTrigger asChild>
                         <FormControl>
@@ -287,9 +289,9 @@ export function CampaignForm() {
                             )}
                           >
                             {field.value ? (
-                              format(field.value, 'PPP')
+                              format(field.value, 'PPP', { locale: es })
                             ) : (
-                              <span>Pick a date</span>
+                              <span>Elige una fecha</span>
                             )}
                             <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                           </Button>
@@ -297,6 +299,7 @@ export function CampaignForm() {
                       </PopoverTrigger>
                       <PopoverContent className="w-auto p-0" align="start">
                         <Calendar
+                          locale={es}
                           mode="single"
                           selected={field.value}
                           onSelect={field.onChange}
@@ -315,8 +318,8 @@ export function CampaignForm() {
         </Card>
 
         <div className="flex justify-end gap-2">
-            <Button variant="outline" type="button">Save as Draft</Button>
-            <Button type="submit">Schedule Campaign</Button>
+            <Button variant="outline" type="button">Guardar como Borrador</Button>
+            <Button type="submit">Programar Campaña</Button>
         </div>
       </form>
     </Form>

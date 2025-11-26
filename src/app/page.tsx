@@ -18,42 +18,42 @@ import {
 export default function DashboardPage() {
   return (
     <div className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
-      <PageHeader title="Dashboard" description="Overview of your organization's phishing awareness.">
+      <PageHeader title="Panel de Control" description="Resumen de la concientización sobre phishing en su organización.">
         <Link href="/campaigns/new">
-          <Button>Create Campaign</Button>
+          <Button>Crear Campaña</Button>
         </Link>
       </PageHeader>
       <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
         <MetricCard
-          title="Overall Click Rate"
+          title="Tasa de Clics General"
           value="12.5%"
-          trend="2.1% from last month"
+          trend="2.1% desde el mes pasado"
           icon={<Users className="h-4 w-4 text-muted-foreground" />}
         />
         <MetricCard
-          title="Report Rate"
+          title="Tasa de Reportes"
           value="78.2%"
-          trend="5.3% from last month"
+          trend="5.3% desde el mes pasado"
           icon={<Activity className="h-4 w-4 text-muted-foreground" />}
         />
         <MetricCard
-          title="Campaigns Active"
+          title="Campañas Activas"
           value="4"
           icon={<BarChart3 className="h-4 w-4 text-muted-foreground" />}
         />
         <MetricCard
-          title="Top Performer"
-          value="Marketing Dept."
-          trend="95% report rate"
+          title="Mejor Desempeño"
+          value="Depto. de Marketing"
+          trend="95% tasa de reportes"
           icon={<ArrowUpRight className="h-4 w.4 text-muted-foreground" />}
         />
       </div>
       <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
         <Card className="xl:col-span-2">
           <CardHeader>
-            <CardTitle>Campaign Performance</CardTitle>
+            <CardTitle>Rendimiento de Campañas</CardTitle>
             <CardDescription>
-              Click vs. Report rates for the last 6 campaigns.
+              Tasas de clics vs. reportes de las últimas 6 campañas.
             </CardDescription>
           </CardHeader>
           <CardContent className="pl-2">

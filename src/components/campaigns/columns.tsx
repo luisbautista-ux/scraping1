@@ -18,23 +18,23 @@ import { Progress } from '../ui/progress';
 export const columns: ColumnDef<Campaign>[] = [
   {
     accessorKey: 'name',
-    header: 'Campaign Name',
+    header: 'Nombre de Campaña',
     cell: ({ row }) => (
       <div className="font-medium">{row.getValue('name')}</div>
     ),
   },
   {
     accessorKey: 'status',
-    header: 'Status',
+    header: 'Estado',
     cell: ({ row }) => {
       const status = row.getValue('status') as string;
       return (
         <Badge
           variant="outline"
           className={cn(
-            status === 'Active' && 'text-green-600 border-green-600/50 bg-green-500/10',
-            status === 'Completed' && 'text-blue-600 border-blue-600/50 bg-blue-500/10',
-            status === 'Draft' && 'text-gray-600 border-gray-600/50 bg-gray-500/10'
+            status === 'Activa' && 'text-green-600 border-green-600/50 bg-green-500/10',
+            status === 'Completada' && 'text-blue-600 border-blue-600/50 bg-blue-500/10',
+            status === 'Borrador' && 'text-gray-600 border-gray-600/50 bg-gray-500/10'
           )}
         >
           {status}
@@ -43,7 +43,7 @@ export const columns: ColumnDef<Campaign>[] = [
     },
   },
   {
-    header: 'Performance',
+    header: 'Rendimiento',
     cell: ({ row }) => {
       const clickRate = row.original.clickRate;
       const reportRate = row.original.reportRate;
@@ -51,12 +51,12 @@ export const columns: ColumnDef<Campaign>[] = [
       return (
         <div className="flex flex-col gap-2 w-48">
             <div className='flex items-center gap-2'>
-                <span className='w-20 text-xs text-muted-foreground'>Click Rate</span>
+                <span className='w-20 text-xs text-muted-foreground'>Tasa de Clics</span>
                 <Progress value={clickRate} className="h-2" />
                 <span className='w-10 text-xs font-medium text-right'>{clickRate}%</span>
             </div>
             <div className='flex items-center gap-2'>
-                <span className='w-20 text-xs text-muted-foreground'>Report Rate</span>
+                <span className='w-20 text-xs text-muted-foreground'>Tasa de Reportes</span>
                 <Progress value={reportRate} className="h-2" />
                 <span className='w-10 text-xs font-medium text-right'>{reportRate}%</span>
             </div>
@@ -66,11 +66,11 @@ export const columns: ColumnDef<Campaign>[] = [
   },
   {
     accessorKey: 'startDate',
-    header: 'Start Date',
+    header: 'Fecha de Inicio',
   },
   {
     accessorKey: 'endDate',
-    header: 'End Date',
+    header: 'Fecha de Fin',
   },
   {
     id: 'actions',
@@ -80,15 +80,15 @@ export const columns: ColumnDef<Campaign>[] = [
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="h-8 w-8 p-0">
-              <span className="sr-only">Open menu</span>
+              <span className="sr-only">Abrir menú</span>
               <MoreHorizontal className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
-            <DropdownMenuItem>View Results</DropdownMenuItem>
-            <DropdownMenuItem>Edit Campaign</DropdownMenuItem>
-            <DropdownMenuItem className="text-red-500">Delete</DropdownMenuItem>
+            <DropdownMenuLabel>Acciones</DropdownMenuLabel>
+            <DropdownMenuItem>Ver Resultados</DropdownMenuItem>
+            <DropdownMenuItem>Editar Campaña</DropdownMenuItem>
+            <DropdownMenuItem className="text-red-500">Eliminar</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       );

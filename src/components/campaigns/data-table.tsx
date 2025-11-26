@@ -51,13 +51,18 @@ export function CampaignsDataTable<TData, TValue>({
       sorting,
       columnFilters,
     },
+    initialState: {
+      pagination: {
+        pageSize: 5,
+      }
+    }
   });
 
   return (
     <div className='rounded-lg border bg-card'>
       <div className="flex items-center p-4">
         <Input
-          placeholder="Filter campaigns..."
+          placeholder="Filtrar campañas..."
           value={(table.getColumn('name')?.getFilterValue() as string) ?? ''}
           onChange={(event) =>
             table.getColumn('name')?.setFilterValue(event.target.value)
@@ -101,7 +106,7 @@ export function CampaignsDataTable<TData, TValue>({
           ) : (
             <TableRow>
               <TableCell colSpan={columns.length} className="h-24 text-center">
-                No results.
+                Sin resultados.
               </TableCell>
             </TableRow>
           )}
@@ -114,7 +119,7 @@ export function CampaignsDataTable<TData, TValue>({
           onClick={() => table.previousPage()}
           disabled={!table.getCanPreviousPage()}
         >
-          Previous
+          Anterior
         </Button>
         <Button
           variant="outline"
@@ -122,7 +127,7 @@ export function CampaignsDataTable<TData, TValue>({
           onClick={() => table.nextPage()}
           disabled={!table.getCanNextPage()}
         >
-          Next
+          Siguiente
         </Button>
       </div>
     </div>

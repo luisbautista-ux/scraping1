@@ -4,8 +4,8 @@ export type User = {
   id: string;
   name: string;
   email: string;
-  role: 'Admin' | 'HR' | 'Cybersecurity' | 'Employee';
-  department: 'Marketing' | 'Sales' | 'IT' | 'Finance' | 'HR';
+  role: 'Administrador' | 'RRHH' | 'Ciberseguridad' | 'Empleado';
+  department: 'Marketing' | 'Ventas' | 'TI' | 'Finanzas' | 'RRHH';
   onboardingDate: string;
   avatar: string;
   score: number;
@@ -14,7 +14,7 @@ export type User = {
 export type Campaign = {
   id: string;
   name: string;
-  status: 'Draft' | 'Active' | 'Completed';
+  status: 'Borrador' | 'Activa' | 'Completada';
   templateId: string;
   targetAudience: string[];
   startDate: string;
@@ -27,7 +27,7 @@ export type EmailTemplate = {
   id: string;
   name: string;
   subject: string;
-  difficulty: 'Easy' | 'Medium' | 'Hard';
+  difficulty: 'Fácil' | 'Medio' | 'Difícil';
   description: string;
 };
 
@@ -36,7 +36,7 @@ export type CampaignResult = {
   userName: string;
   userAvatar: string;
   department: string;
-  action: 'Clicked' | 'Reported' | 'Ignored' | 'Pending';
+  action: 'Clic' | 'Reportado' | 'Ignorado' | 'Pendiente';
   timestamp?: string;
 };
 
